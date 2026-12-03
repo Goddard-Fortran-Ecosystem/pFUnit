@@ -9,3 +9,5 @@ on:
 jobs:
   ci:
     uses: ./.github/workflows/main.yml
+  windows:
+    uses: ./.github/workflows/windows.yml

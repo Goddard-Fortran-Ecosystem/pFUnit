@@ -5,8 +5,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.23.0] - 2026-12-03
+
+### Removed support
+
+- The support window is now gfortran 14, 15 and 16 and the 3 most
+  recent yearly ifx releases (2024, 2025, 2026); see README.md
+  "Supported compilers".  The policy is shared with gFTL.
+- gfortran 12 and older: configure now fails.  gfortran 13 configures with a
+  warning and will be dropped in the next release.  Use
+  `-DPFUNIT_ALLOW_UNSUPPORTED_COMPILER=ON` to configure anyway.
+- ifort: configure now fails; use ifx.
+
+### Changed
+
+- Update fArgParse to v1.13.1 (gFTL-shared v1.13.0, gFTL v1.18.0); the minimum fArgParse found by `find_package` is now 1.13.0
+- CI now uses the shared reusable workflows in [ci-workflows](https://github.com/Goddard-Fortran-Ecosystem/ci-workflows) (Linux, macOS, Intel, Nvidia build-only, Flang and Windows; see that repo for the current matrix). The scheduled run now also covers Windows.
+
 ### Fixed
 
+- Fix `-DBUILD_SHARED_LIBS=ON` builds ("multiple rules generate libfunit.so") by making the `funit`, `pfunit` and `efunit` libraries always static (#602)
 - Build the `Nvidia-Build-Only` CI job in a directory on the large Docker volume, since the runner's root filesystem has only ~100 MB free and the job failed with "No space left on device"
 
 ## [4.22.0] - 2026-11-13
