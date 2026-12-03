@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Update fArgParse to v1.13.0 (gFTL-shared v1.13.0, gFTL v1.18.0); the minimum fArgParse found by `find_package` is now 1.13.0
+- Update fArgParse to v1.13.1 (gFTL-shared v1.13.0, gFTL v1.18.0); the minimum fArgParse found by `find_package` is now 1.13.0
 - CI now uses the shared reusable workflows in [ci-workflows](https://github.com/Goddard-Fortran-Ecosystem/ci-workflows) (Linux, macOS, Intel, Nvidia build-only, Flang and Windows; see that repo for the current matrix). The scheduled run now also covers Windows.
 
 ### Fixed
