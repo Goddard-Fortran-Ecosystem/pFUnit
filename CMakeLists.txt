@@ -72,7 +72,7 @@ include(cmake/${CMAKE_Fortran_COMPILER_ID}.cmake RESULT_VARIABLE found)
 if(NOT found)
   message( FATAL_ERROR "Unrecognized Fortran compiler. Please use ifort, gfortran, NAG, PGI, or XL.")
 endif()
-include(CompilerSupport)
+include(${PROJECT_SOURCE_DIR}/cmake/CompilerSupport.cmake)
 pfunit_check_compiler_support()
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
