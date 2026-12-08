@@ -5,6 +5,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `cmake/LFortran.cmake` with initial compiler flags for LFortran and scope `--implicit-interface` to generated test drivers in `include/add_pfunit_ctest.cmake`.
+
+### Fixed
+
+- Add missing `CMAKE_CURRENT_BINARY_DIR` include directories for `other_shared` and `robust` test targets in `tests/funit-core/CMakeLists.txt`.
+
+### Changed
+
+- Add temporary LFortran workarounds for scalar `mold=` (lfortran/lfortran#18823), derived-type `parameter` array constructors (lfortran/lfortran#19174), `select type` on `class(*)` array elements (lfortran/lfortran#20109), `type(TestSuite), external` in `include/driver.F90{,.in}` (lfortran/lfortran#20114), mixed-kind `nearest()` with `REAL128` (lfortran/lfortran#20120), and multiple `use FUnit` rename statements (lfortran/lfortran#20126).
+
 ## [4.23.0] - 2026-12-03
 
 ### Removed support

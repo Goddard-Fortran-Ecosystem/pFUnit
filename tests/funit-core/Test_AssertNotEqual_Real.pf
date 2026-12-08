@@ -116,8 +116,9 @@ contains
       real(kind=REAL64) :: off2_64 = nearest(2.0_REAL64,+1.)
 #endif
 #ifdef _ISO_REAL128
-      real(kind=REAL128) :: off1_128 = nearest(1.0_REAL128,-1.)
-      real(kind=REAL128) :: off2_128 = nearest(2.0_REAL128,+1.)
+      ! shortcut: LFortran #20120 segfaults constant-folding nearest(REAL128, default-real); revert when fixed
+      real(kind=REAL128) :: off1_128 = nearest(1.0_REAL128,-1._REAL128)
+      real(kind=REAL128) :: off2_128 = nearest(2.0_REAL128,+1._REAL128)
 #endif
       
       @assertNotEqual(1, [off1])
@@ -345,7 +346,8 @@ contains
       @assertNotEqual([1._REAL64,makeInf_64()], [nearest(1._REAL64,+1.),nearest(makeInf_64(),-1.)])
 #endif
 #ifdef _REAL128_IEEE_SUPPORT
-      @assertNotEqual([1._REAL128,makeInf_128()], [nearest(1._REAL128,+1.),nearest(makeInf_128(),-1.)])
+      ! shortcut: LFortran #20120 segfaults constant-folding nearest(REAL128, default-real); revert when fixed
+      @assertNotEqual([1._REAL128,makeInf_128()], [nearest(1._REAL128,+1._REAL128),nearest(makeInf_128(),-1.)])
 #endif
 
    end subroutine test_infinity_1d

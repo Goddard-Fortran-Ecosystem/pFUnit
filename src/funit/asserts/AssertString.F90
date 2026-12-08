@@ -50,7 +50,9 @@ contains
 
       if(present(whitespace))then
          whitespace_ = whitespace
-         if (.not. any(whitespace_ == [TRIM_ALL, IGNORE_ALL, IGNORE_DIFFERENCES, KEEP_ALL])) then
+         ! Workaround for LFortran#19174 (array constructor of imported derived-type parameters breaks .mod deserialization)
+         if (.not. (whitespace_ == TRIM_ALL .or. whitespace_ == IGNORE_ALL .or. &
+              & whitespace_ == IGNORE_DIFFERENCES .or. whitespace_ == KEEP_ALL)) then
             throwMessage = & 
                  & 'assertEqualString_InternalError: ' &
                  & // 'Unknown case for handling Whitespace'
