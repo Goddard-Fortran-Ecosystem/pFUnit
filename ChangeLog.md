@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Add missing `CMAKE_CURRENT_BINARY_DIR` include directories for `other_shared` and `robust` test targets in `tests/funit-core/CMakeLists.txt`.
+- Strip `Time:` lines before comparing outputs in `tests/funit-core/test_shuffle.sh` to avoid flaky failures from timing jitter.
 
 ### Changed
 
