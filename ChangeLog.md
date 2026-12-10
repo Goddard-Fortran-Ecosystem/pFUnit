@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Add temporary LFortran workarounds for scalar `mold=` (lfortran/lfortran#18823), derived-type `parameter` array constructors (lfortran/lfortran#19174), `select type` on `class(*)` array elements (lfortran/lfortran#20109), `type(TestSuite), external` in `include/driver.F90{,.in}` (lfortran/lfortran#20114), mixed-kind `nearest()` with `REAL128` (lfortran/lfortran#20120), and multiple `use FUnit` rename statements (lfortran/lfortran#20126).
+- Add temporary LFortran workaround for multiple `use FUnit` rename statements in `src/pfunit/pFUnit.F90` (lfortran/lfortran#20126).
 
 ## [4.23.0] - 2026-12-03
 

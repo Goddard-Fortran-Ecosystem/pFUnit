@@ -288,21 +288,41 @@ contains
     class(*), intent(in) :: expected_items(:)
     class(*), intent(in) :: actual_value
 
-    ! shortcut: whole-array select type avoids LFortran #20109 on class(*) array element in TBP; revert when fixed
-    matches_array_1d_32 = .false.
+    integer :: i, n_items
+    real(kind=REAL32) :: e_val, a_val
+
     select type (a => actual_value)
     type is (ArrayWrapper_1d)
-       if (size(a%items) == size(expected_items)) then
-          select type (e => expected_items)
-          type is (real(kind=REAL32))
-             select type (av => a%items)
+       n_items = size(expected_items)
+       if (size(a%items) == n_items) then
+          do i = 1, n_items
+             select type (e => expected_items(i))
              type is (real(kind=REAL32))
-                matches_array_1d_32 = all(.not. (abs(av - e) > this%tolerance))
-             type is (real(kind=REAL64))
-                matches_array_1d_32 = all(.not. (abs(real(av, kind=REAL32) - e) > this%tolerance))
+                e_val = e
+             class default
+                matches_array_1d_32 = .false.
+                return
              end select
-          end select
+             select type (av => a%items(i))
+             type is (real(kind=REAL32))
+                a_val = av
+             type is (real(kind=REAL64))
+                a_val = real(av, kind=REAL32)
+             class default
+                matches_array_1d_32 = .false.
+                return
+             end select
+             if (abs(a_val - e_val) > this%tolerance) then
+                matches_array_1d_32 = .false.
+                return
+             end if
+          end do
+          matches_array_1d_32 = .true.
+       else
+          matches_array_1d_32 = .false.
        end if
+    class default
+       matches_array_1d_32 = .false.
     end select
 
   end function matches_array_1d_32
@@ -313,21 +333,42 @@ contains
     class(*), intent(in) :: expected_items(:,:)
     class(*), intent(in) :: actual_value
 
-    ! shortcut: whole-array select type avoids LFortran #20109 on class(*) array element in TBP; revert when fixed
-    matches_array_2d_32 = .false.
+    integer :: i, j
+    real(kind=REAL32) :: e_val, a_val
+
     select type (a => actual_value)
     type is (ArrayWrapper_2d)
        if (all(shape(a%items) == shape(expected_items))) then
-          select type (e => expected_items)
-          type is (real(kind=REAL32))
-             select type (av => a%items)
-             type is (real(kind=REAL32))
-                matches_array_2d_32 = all(.not. (abs(av - e) > this%tolerance))
-             type is (real(kind=REAL64))
-                matches_array_2d_32 = all(.not. (abs(real(av, kind=REAL32) - e) > this%tolerance))
-             end select
-          end select
+          do j = 1, size(a%items,2)
+             do i = 1, size(a%items,1)
+                select type (e => expected_items(i,j))
+                type is (real(kind=REAL32))
+                   e_val = e
+                class default
+                   matches_array_2d_32 = .false.
+                   return
+                end select
+                select type (av => a%items(i,j))
+                type is (real(kind=REAL32))
+                   a_val = av
+                type is (real(kind=REAL64))
+                   a_val = real(av, kind=REAL32)
+                class default
+                   matches_array_2d_32 = .false.
+                   return
+                end select
+                if (abs(a_val - e_val) > this%tolerance) then
+                   matches_array_2d_32 = .false.
+                   return
+                end if
+             end do
+          end do
+          matches_array_2d_32 = .true.
+       else
+          matches_array_2d_32 = .false.
        end if
+    class default
+       matches_array_2d_32 = .false.
     end select
 
   end function matches_array_2d_32
@@ -338,21 +379,44 @@ contains
     class(*), intent(in) :: expected_items(:,:,:)
     class(*), intent(in) :: actual_value
 
-    ! shortcut: whole-array select type avoids LFortran #20109 on class(*) array element in TBP; revert when fixed
-    matches_array_3d_32 = .false.
+    integer :: i, j, k
+    real(kind=REAL32) :: e_val, a_val
+
     select type (a => actual_value)
     type is (ArrayWrapper_3d)
        if (all(shape(a%items) == shape(expected_items))) then
-          select type (e => expected_items)
-          type is (real(kind=REAL32))
-             select type (av => a%items)
-             type is (real(kind=REAL32))
-                matches_array_3d_32 = all(.not. (abs(av - e) > this%tolerance))
-             type is (real(kind=REAL64))
-                matches_array_3d_32 = all(.not. (abs(real(av, kind=REAL32) - e) > this%tolerance))
-             end select
-          end select
+          do k = 1, size(a%items,3)
+             do j = 1, size(a%items,2)
+                do i = 1, size(a%items,1)
+                   select type (e => expected_items(i,j,k))
+                   type is (real(kind=REAL32))
+                      e_val = e
+                   class default
+                      matches_array_3d_32 = .false.
+                      return
+                   end select
+                   select type (av => a%items(i,j,k))
+                   type is (real(kind=REAL32))
+                      a_val = av
+                   type is (real(kind=REAL64))
+                      a_val = real(av, kind=REAL32)
+                   class default
+                      matches_array_3d_32 = .false.
+                      return
+                   end select
+                   if (abs(a_val - e_val) > this%tolerance) then
+                      matches_array_3d_32 = .false.
+                      return
+                   end if
+                end do
+             end do
+          end do
+          matches_array_3d_32 = .true.
+       else
+          matches_array_3d_32 = .false.
        end if
+    class default
+       matches_array_3d_32 = .false.
     end select
 
   end function matches_array_3d_32
@@ -363,21 +427,46 @@ contains
     class(*), intent(in) :: expected_items(:,:,:,:)
     class(*), intent(in) :: actual_value
 
-    ! shortcut: whole-array select type avoids LFortran #20109 on class(*) array element in TBP; revert when fixed
-    matches_array_4d_32 = .false.
+    integer :: i, j, k, l
+    real(kind=REAL32) :: e_val, a_val
+
     select type (a => actual_value)
     type is (ArrayWrapper_4d)
        if (all(shape(a%items) == shape(expected_items))) then
-          select type (e => expected_items)
-          type is (real(kind=REAL32))
-             select type (av => a%items)
-             type is (real(kind=REAL32))
-                matches_array_4d_32 = all(.not. (abs(av - e) > this%tolerance))
-             type is (real(kind=REAL64))
-                matches_array_4d_32 = all(.not. (abs(real(av, kind=REAL32) - e) > this%tolerance))
-             end select
-          end select
+          do l = 1, size(a%items,4)
+             do k = 1, size(a%items,3)
+                do j = 1, size(a%items,2)
+                   do i = 1, size(a%items,1)
+                      select type (e => expected_items(i,j,k,l))
+                      type is (real(kind=REAL32))
+                         e_val = e
+                      class default
+                         matches_array_4d_32 = .false.
+                         return
+                      end select
+                      select type (av => a%items(i,j,k,l))
+                      type is (real(kind=REAL32))
+                         a_val = av
+                      type is (real(kind=REAL64))
+                         a_val = real(av, kind=REAL32)
+                      class default
+                         matches_array_4d_32 = .false.
+                         return
+                      end select
+                      if (abs(a_val - e_val) > this%tolerance) then
+                         matches_array_4d_32 = .false.
+                         return
+                      end if
+                   end do
+                end do
+             end do
+          end do
+          matches_array_4d_32 = .true.
+       else
+          matches_array_4d_32 = .false.
        end if
+    class default
+       matches_array_4d_32 = .false.
     end select
 
   end function matches_array_4d_32
@@ -500,19 +589,39 @@ contains
     class(*), intent(in) :: expected_items(:)
     class(*), intent(in) :: actual_value
 
-    ! shortcut: whole-array select type avoids LFortran #20109 on class(*) array element in TBP; revert when fixed
-    matches_array_1d_64 = .false.
+    integer :: i, n_items
+    real(kind=REAL64) :: e_val, a_val
+
     select type (a => actual_value)
     type is (ArrayWrapper_1d)
-       if (size(a%items) == size(expected_items)) then
-          select type (e => expected_items)
-          type is (real(kind=REAL64))
-             select type (av => a%items)
+       n_items = size(expected_items)
+       if (size(a%items) == n_items) then
+          do i = 1, n_items
+             select type (e => expected_items(i))
              type is (real(kind=REAL64))
-                matches_array_1d_64 = all(.not. (abs(av - e) > this%tolerance))
+                e_val = e
+             class default
+                matches_array_1d_64 = .false.
+                return
              end select
-          end select
+             select type (av => a%items(i))
+             type is (real(kind=REAL64))
+                a_val = av
+             class default
+                matches_array_1d_64 = .false.
+                return
+             end select
+             if (abs(a_val - e_val) > this%tolerance) then
+                matches_array_1d_64 = .false.
+                return
+             end if
+          end do
+          matches_array_1d_64 = .true.
+       else
+          matches_array_1d_64 = .false.
        end if
+    class default
+       matches_array_1d_64 = .false.
     end select
 
   end function matches_array_1d_64
@@ -523,19 +632,40 @@ contains
     class(*), intent(in) :: expected_items(:,:)
     class(*), intent(in) :: actual_value
 
-    ! shortcut: whole-array select type avoids LFortran #20109 on class(*) array element in TBP; revert when fixed
-    matches_array_2d_64 = .false.
+    integer :: i, j
+    real(kind=REAL64) :: e_val, a_val
+
     select type (a => actual_value)
     type is (ArrayWrapper_2d)
        if (all(shape(a%items) == shape(expected_items))) then
-          select type (e => expected_items)
-          type is (real(kind=REAL64))
-             select type (av => a%items)
-             type is (real(kind=REAL64))
-                matches_array_2d_64 = all(.not. (abs(av - e) > this%tolerance))
-             end select
-          end select
+          do j = 1, size(a%items,2)
+             do i = 1, size(a%items,1)
+                select type (e => expected_items(i,j))
+                type is (real(kind=REAL64))
+                   e_val = e
+                class default
+                   matches_array_2d_64 = .false.
+                   return
+                end select
+                select type (av => a%items(i,j))
+                type is (real(kind=REAL64))
+                   a_val = av
+                class default
+                   matches_array_2d_64 = .false.
+                   return
+                end select
+                if (abs(a_val - e_val) > this%tolerance) then
+                   matches_array_2d_64 = .false.
+                   return
+                end if
+             end do
+          end do
+          matches_array_2d_64 = .true.
+       else
+          matches_array_2d_64 = .false.
        end if
+    class default
+       matches_array_2d_64 = .false.
     end select
 
   end function matches_array_2d_64
@@ -546,19 +676,42 @@ contains
     class(*), intent(in) :: expected_items(:,:,:)
     class(*), intent(in) :: actual_value
 
-    ! shortcut: whole-array select type avoids LFortran #20109 on class(*) array element in TBP; revert when fixed
-    matches_array_3d_64 = .false.
+    integer :: i, j, k
+    real(kind=REAL64) :: e_val, a_val
+
     select type (a => actual_value)
     type is (ArrayWrapper_3d)
        if (all(shape(a%items) == shape(expected_items))) then
-          select type (e => expected_items)
-          type is (real(kind=REAL64))
-             select type (av => a%items)
-             type is (real(kind=REAL64))
-                matches_array_3d_64 = all(.not. (abs(av - e) > this%tolerance))
-             end select
-          end select
+          do k = 1, size(a%items,3)
+             do j = 1, size(a%items,2)
+                do i = 1, size(a%items,1)
+                   select type (e => expected_items(i,j,k))
+                   type is (real(kind=REAL64))
+                      e_val = e
+                   class default
+                      matches_array_3d_64 = .false.
+                      return
+                   end select
+                   select type (av => a%items(i,j,k))
+                   type is (real(kind=REAL64))
+                      a_val = av
+                   class default
+                      matches_array_3d_64 = .false.
+                      return
+                   end select
+                   if (abs(a_val - e_val) > this%tolerance) then
+                      matches_array_3d_64 = .false.
+                      return
+                   end if
+                end do
+             end do
+          end do
+          matches_array_3d_64 = .true.
+       else
+          matches_array_3d_64 = .false.
        end if
+    class default
+       matches_array_3d_64 = .false.
     end select
 
   end function matches_array_3d_64
@@ -569,19 +722,44 @@ contains
     class(*), intent(in) :: expected_items(:,:,:,:)
     class(*), intent(in) :: actual_value
 
-    ! shortcut: whole-array select type avoids LFortran #20109 on class(*) array element in TBP; revert when fixed
-    matches_array_4d_64 = .false.
+    integer :: i, j, k, l
+    real(kind=REAL64) :: e_val, a_val
+
     select type (a => actual_value)
     type is (ArrayWrapper_4d)
        if (all(shape(a%items) == shape(expected_items))) then
-          select type (e => expected_items)
-          type is (real(kind=REAL64))
-             select type (av => a%items)
-             type is (real(kind=REAL64))
-                matches_array_4d_64 = all(.not. (abs(av - e) > this%tolerance))
-             end select
-          end select
+          do l = 1, size(a%items,4)
+             do k = 1, size(a%items,3)
+                do j = 1, size(a%items,2)
+                   do i = 1, size(a%items,1)
+                      select type (e => expected_items(i,j,k,l))
+                      type is (real(kind=REAL64))
+                         e_val = e
+                      class default
+                         matches_array_4d_64 = .false.
+                         return
+                      end select
+                      select type (av => a%items(i,j,k,l))
+                      type is (real(kind=REAL64))
+                         a_val = av
+                      class default
+                         matches_array_4d_64 = .false.
+                         return
+                      end select
+                      if (abs(a_val - e_val) > this%tolerance) then
+                         matches_array_4d_64 = .false.
+                         return
+                      end if
+                   end do
+                end do
+             end do
+          end do
+          matches_array_4d_64 = .true.
+       else
+          matches_array_4d_64 = .false.
        end if
+    class default
+       matches_array_4d_64 = .false.
     end select
 
   end function matches_array_4d_64

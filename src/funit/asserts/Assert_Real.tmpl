@@ -222,13 +222,8 @@ contains
       end if
 
       ! Trick to get e to have the right shape even if "expected" is a scalar.
-#if {actual.rank} == 0
-      ! Workaround for LFortran#18823 (matches rank-0 branch below)
-      e = expected
-#else
       allocate(e, mold=actual)
       e = expected
-#endif
 
       t = real(tolerance, kind(actual))
 
@@ -347,13 +342,8 @@ contains
          return
       end if
 
-#if {actual.rank} == 0
-      ! Workaround for LFortran#18823 (matches rank-0 branch below)
-      e = expected
-#else
       allocate(e, mold=actual)
       e = expected
-#endif
       t = real(tolerance, kind(actual))
 
       call assert_not_equal(e, actual, t, message=message, location=location)

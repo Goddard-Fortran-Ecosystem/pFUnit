@@ -18,14 +18,6 @@ module loader
    use FUnit, only: TestSuite
    implicit none
 
-   ! shortcut: explicit abstract interface avoids LFortran `--implicit-interface` bug on `type(TestSuite), external :: s`
-   abstract interface
-      function pf_suite_interface() result(s)
-         import TestSuite
-         type (TestSuite) :: s
-      end function pf_suite_interface
-   end interface
-
 contains
 
    subroutine load_tests(suite)
@@ -39,7 +31,7 @@ contains
       type (TestSuite), intent(inout) :: suite
 
 #define ADDULE_TEST_SUITE(m,s) ! do nothing
-#define ADD_TEST_SUITE(s) procedure(pf_suite_interface) :: s
+#define ADD_TEST_SUITE(s) type (TestSuite), external :: s
 #  include _TEST_SUITES
 #undef ADD_TEST_SUITE
 #undef ADDULE_TEST_SUITE

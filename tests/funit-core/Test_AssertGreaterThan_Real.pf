@@ -125,10 +125,9 @@ contains
 #endif
 
 #ifdef _ISO_REAL128
-      ! shortcut: LFortran #20120 segfaults constant-folding nearest(REAL128, default-real); revert when fixed
-      @assertGreaterThan(1, nearest(1._REAL128,-1._REAL128))
-      @assertGreaterThan(1.0, nearest(1._REAL128,-1._REAL128))
-      @assertGreaterThan(1.0_REAL128, nearest(1._REAL128,-1._REAL128))
+      @assertGreaterThan(1, nearest(1._REAL128,-1.))
+      @assertGreaterThan(1.0, nearest(1._REAL128,-1.))
+      @assertGreaterThan(1.0_REAL128, nearest(1._REAL128,-1.))
 #endif
    end subroutine test_lessThan_scalar_epsilon
 
