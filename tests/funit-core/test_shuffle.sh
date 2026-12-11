@@ -59,8 +59,8 @@ run_test "With --seed=12345" --seed=12345
 
 # Test 4: Verify --seed=N gives reproducible order
 echo -n "Testing: Seed reproducibility ... "
-output1=$("$TEST_EXE" --seed=54321 2>&1)
-output2=$("$TEST_EXE" --seed=54321 2>&1)
+output1=$("$TEST_EXE" --seed=54321 2>&1 | grep -v '^Time:')
+output2=$("$TEST_EXE" --seed=54321 2>&1 | grep -v '^Time:')
 if [ "$output1" = "$output2" ]; then
     echo -e "${GREEN}PASS${NC}"
     PASSED=$((PASSED + 1))

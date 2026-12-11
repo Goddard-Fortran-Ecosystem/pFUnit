@@ -54,7 +54,9 @@ contains
       use PF_Assert
       type (MockCall) :: mCall
       class (*), pointer :: q
-      integer, target :: one = 1
+      integer, target :: one
+
+      one = 1
 
       mCall = newMockCall('methodName')
       call mCall%expect(one)

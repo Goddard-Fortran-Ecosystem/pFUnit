@@ -5,6 +5,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `cmake/LFortran.cmake` with initial compiler flags for LFortran and scope `--implicit-interface` to generated test drivers in `include/add_pfunit_ctest.cmake`.
+
+### Fixed
+
+- Add missing `CMAKE_CURRENT_BINARY_DIR` include directories for `other_shared` and `robust` test targets in `tests/funit-core/CMakeLists.txt`.
+- Strip `Time:` lines before comparing outputs in `tests/funit-core/test_shuffle.sh` to avoid flaky failures from timing jitter.
+- Replace non-standard `call flush(...)` with standard Fortran 2003 `flush(...)` in `src/funit/core/ResultPrinter.F90`.
+- Resolve implicit-`save` variable initialization warnings in `tests/funit-core/` (mark constant test values `parameter` in `Test_Assert*_Real.pf` and separate initialization of `target` variable `one` in `Test_MockCall.F90`).
+
 ## [4.23.0] - 2026-12-03
 
 ### Removed support
