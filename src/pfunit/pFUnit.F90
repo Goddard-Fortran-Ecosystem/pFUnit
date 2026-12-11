@@ -68,13 +68,11 @@ module pFUnit
 
    ! Rename overlapping entities to avoid name conflicts
    ! Cannot use ONLY, because the list will change over time.
-   ! shortcut: combined into one USE for LFortran#20126; revert or keep once fixed
-   use FUnit, &
-        & funit_initialize => initialize, &
-        & funit_run => run, &
-        & funit_finalize => finalize, &
-        & funit_context => get_context, &
-        & funit_stub => stub
+   use FUnit, funit_initialize => initialize
+   use FUnit, funit_run => run
+   use FUnit, funit_finalize => finalize
+   use FUnit, funit_context => get_context
+   use FUnit, funit_stub => stub
    use pFUnit_private
    use PF_MPI_MODULE
    implicit none
