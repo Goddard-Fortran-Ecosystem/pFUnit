@@ -18,6 +18,7 @@ set (other_sources
 
 add_library(other_shared ${other_sources})
 target_link_libraries(other_shared PUBLIC funit)
+target_include_directories(other_shared PUBLIC ${CMAKE_CURRENT_BINARY_DIR})
 
 set(pf_tests
   Test_ExceptionList.pf
@@ -105,6 +106,7 @@ endif ()
 if (NOT SKIP_ROBUST)
   add_library(robust robustTestSuite.F90)
   target_link_libraries(robust funit)
+  target_include_directories(robust PUBLIC ${CMAKE_CURRENT_BINARY_DIR})
   add_pfunit_ctest (robust_tests.x
     TEST_SOURCES Test_UnixProcess.pf Test_RobustRunner.pf
     LINK_LIBRARIES robust
