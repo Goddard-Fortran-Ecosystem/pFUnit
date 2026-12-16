@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Add `cmake/LFortran.cmake` with initial compiler flags for LFortran and scope `--implicit-interface` to generated test drivers in `include/add_pfunit_ctest.cmake`.
+- Enable LFortran CI in `.github/workflows/main.yml`.
+
+### Changed
+
+- Update `extern/fArgParse` to `v1.14.0`.
 
 ### Fixed
 

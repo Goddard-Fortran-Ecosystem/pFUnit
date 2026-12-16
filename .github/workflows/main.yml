@@ -26,3 +26,4 @@ jobs:
       submodules: true
       mpi: true
       nvidia: true
+      lfortran: true
