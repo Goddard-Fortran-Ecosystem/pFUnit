@@ -25,7 +25,7 @@
 cmake_minimum_required(VERSION 3.24)
 
 project (PFUNIT
-  VERSION 4.23.0
+  VERSION 4.24.0
   LANGUAGES Fortran C)
 
 cmake_policy(SET CMP0077 NEW)
@@ -70,7 +70,7 @@ include(CheckCompilerCapabilities)
 #-----------------------------------
 include(cmake/${CMAKE_Fortran_COMPILER_ID}.cmake RESULT_VARIABLE found)
 if(NOT found)
-  message( FATAL_ERROR "Unrecognized Fortran compiler. Please use ifort, gfortran, NAG, PGI, or XL.")
+  message(FATAL_ERROR "Unrecognized Fortran compiler (${CMAKE_Fortran_COMPILER_ID}). See README.md for supported compilers.")
 endif()
 include(${PROJECT_SOURCE_DIR}/cmake/CompilerSupport.cmake)
 pfunit_check_compiler_support()
@@ -152,7 +152,7 @@ endif ()
 
 include(build_submodule)
 # Find fArgParse first so that gFTL and gFTL-shared are consistent
-build_submodule(extern/fArgParse PROJECT FARGPARSE TARGET FARGPARSE::fargparse VERSION 1.13.0)
+build_submodule(extern/fArgParse PROJECT FARGPARSE TARGET FARGPARSE::fargparse VERSION 1.14.0)
 
 add_subdirectory (src)
 add_subdirectory (include)

@@ -147,6 +147,14 @@ function (add_pfunit_ctest test_package_name)
     PROPERTIES OBJECT_DEPENDS ${test_suite_inc_file}
   )
 
+  # pFUnit's generated driver uses `procedure(), pointer` (implicit interface),
+  # which LFortran rejects unless --implicit-interface is enabled (lfortran/lfortran#11713).
+  if (CMAKE_Fortran_COMPILER_ID STREQUAL "LFortran")
+    set_source_files_properties(${driver}
+      PROPERTIES COMPILE_OPTIONS "--implicit-interface"
+    )
+  endif()
+
   target_include_directories (${test_package_name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
   if (PF_TEST_EXTRA_USE)

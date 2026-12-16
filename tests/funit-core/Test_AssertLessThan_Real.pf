@@ -234,8 +234,8 @@ contains
    
    @test
    subroutine test_lessThan_2D_actual
-      integer :: const(2,3) = reshape([1,1,1,1,1,1],[2,3])
-      integer :: array(2,3) = reshape([1,2,3,4,5,6],[2,3])
+      integer, parameter :: const(2,3) = reshape([1,1,1,1,1,1],[2,3])
+      integer, parameter :: array(2,3) = reshape([1,2,3,4,5,6],[2,3])
       
       @assertLessThan(1, real(const)+0.1)
       @assertLessThan(1.0, real(const)+0.1)
@@ -278,8 +278,8 @@ contains
 
    @test
    subroutine test_lessThan_2D_actual_with_tolerance
-      integer :: const(2,3) = reshape([1,1,1,1,1,1],[2,3])
-      integer :: array(2,3) = reshape([1,2,3,4,5,6],[2,3])
+      integer, parameter :: const(2,3) = reshape([1,1,1,1,1,1],[2,3])
+      integer, parameter :: array(2,3) = reshape([1,2,3,4,5,6],[2,3])
       
       @assertLessThan(1, real(const)+1, 2.)
       @assertLessThan(1.0, real(const)+1, 2.)

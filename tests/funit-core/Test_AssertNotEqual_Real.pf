@@ -105,19 +105,19 @@ contains
 
    @test
    subroutine test_notEqual_1D_actual
-      real :: off1 = nearest(1.0,-1.)
-      real :: off2 = nearest(2.0,+1.)
+      real, parameter :: off1 = nearest(1.0,-1.)
+      real, parameter :: off2 = nearest(2.0,+1.)
 #ifdef _ISO_REAL32
-      real(kind=REAL32) :: off1_32 = nearest(1.0_REAL32,-1.)
-      real(kind=REAL32) :: off2_32 = nearest(2.0_REAL32,+1.)
+      real(kind=REAL32), parameter :: off1_32 = nearest(1.0_REAL32,-1.)
+      real(kind=REAL32), parameter :: off2_32 = nearest(2.0_REAL32,+1.)
 #endif
 #ifdef _ISO_REAL64
-      real(kind=REAL64) :: off1_64 = nearest(1.0_REAL64,-1.)
-      real(kind=REAL64) :: off2_64 = nearest(2.0_REAL64,+1.)
+      real(kind=REAL64), parameter :: off1_64 = nearest(1.0_REAL64,-1.)
+      real(kind=REAL64), parameter :: off2_64 = nearest(2.0_REAL64,+1.)
 #endif
 #ifdef _ISO_REAL128
-      real(kind=REAL128) :: off1_128 = nearest(1.0_REAL128,-1.)
-      real(kind=REAL128) :: off2_128 = nearest(2.0_REAL128,+1.)
+      real(kind=REAL128), parameter :: off1_128 = nearest(1.0_REAL128,-1.)
+      real(kind=REAL128), parameter :: off2_128 = nearest(2.0_REAL128,+1.)
 #endif
       
       @assertNotEqual(1, [off1])
@@ -206,8 +206,8 @@ contains
    
    @test
    subroutine test_notEqual_2D_actual
-      integer :: const(2,3) = reshape([1,1,1,1,1,1],[2,3])
-      integer :: array(2,3) = reshape([1,2,3,4,5,6],[2,3])
+      integer, parameter :: const(2,3) = reshape([1,1,1,1,1,1],[2,3])
+      integer, parameter :: array(2,3) = reshape([1,2,3,4,5,6],[2,3])
       
       @assertNotEqual(1, real(const) + 0.1)
       @assertNotEqual(1.0, real(const) + 0.1)
@@ -250,8 +250,8 @@ contains
 
    @test
    subroutine test_notEqual_2D_actual_with_tolerance
-      integer :: const(2,3) = reshape([1,1,1,1,1,1],[2,3])
-      integer :: array(2,3) = reshape([1,2,3,4,5,6],[2,3])
+      integer, parameter :: const(2,3) = reshape([1,1,1,1,1,1],[2,3])
+      integer, parameter :: array(2,3) = reshape([1,2,3,4,5,6],[2,3])
       
       @assertNotEqual(1, real(const)+1, 0.5)
       @assertNotEqual(1.0, real(const)+1, 0.5)

@@ -102,7 +102,7 @@ contains
 
      if (DEBUG) then
         write(this%unit,*)trim(testName)
-        call flush(this%unit)
+        flush(this%unit)
      end if
 
    end subroutine startTest
@@ -116,7 +116,7 @@ contains
 
      if (DEBUG) then
         write(this%unit,*)trim(testName)
-        call flush(this%unit)
+        flush(this%unit)
      end if
 
   end subroutine disableTest
@@ -127,7 +127,7 @@ contains
 
      if (DEBUG) then
         write(this%unit,*)trim(testName)
-        call flush(this%unit)
+        flush(this%unit)
      end if
 
    end subroutine endTest
