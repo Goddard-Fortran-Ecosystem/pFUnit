@@ -5,6 +5,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.24.0] - 2026-12-16
+
 ### Added
 
 - Add `cmake/LFortran.cmake` with initial compiler flags for LFortran and scope `--implicit-interface` to generated test drivers in `include/add_pfunit_ctest.cmake`.
@@ -12,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Update `extern/fArgParse` to `v1.14.0`.
+- Update `extern/fArgParse` to `v1.14.0` (`gFTL-shared` `v1.14.0`, `gFTL` `v1.19.0`); the minimum `fArgParse` found by `find_package` is now `1.14.0`.
 
 ### Fixed
 
