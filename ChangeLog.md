@@ -5,6 +5,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.24.1] - 2026-12-23
+
+### Changed
+
+- Update `extern/fArgParse` to `v1.14.1` (`gFTL-shared` `v1.14.1`, `gFTL` `v1.19.1`, workaround for `ifx 2026.3` defined-assignment copy bug in v2 Set/Map).
+
 ## [4.24.0] - 2026-12-16
 
 ### Added
