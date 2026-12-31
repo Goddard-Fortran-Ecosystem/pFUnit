@@ -5,6 +5,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.25.0] - 2026-12-31
+
+### Added
+
+- Expose `MpiContext%clean()` to free MPI communicator handles safely (guarding against `MPI_COMM_NULL`, `MPI_COMM_WORLD`, and `MPI_COMM_SELF`).
+
+### Fixed
+
+- Free `originalGroup` and `newGroup` in `MpiContext%makeSubcontext` and free sub-communicators via `MpiContext%clean` at the end of `MpiTestCase%runBare` (and `pFUnit%run`), fixing the per-test MPI communicator and group leak (#614).
+
 ## [4.24.2] - 2026-12-31
 
 ### Changed

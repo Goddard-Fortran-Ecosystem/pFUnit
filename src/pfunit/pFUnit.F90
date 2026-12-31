@@ -112,6 +112,10 @@ contains
 
       allocate(c, source=get_context())
       status = generic_run(load_tests, c)
+      select type (c)
+      type is (MpiContext)
+         call c%clean()
+      end select
 
    end function run
 

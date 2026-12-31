@@ -109,7 +109,11 @@ contains
          end if
       end if
 
-            call gatherExceptions(this%parentContext)
+      call gatherExceptions(this%parentContext)
+
+      if (this%context%getMpiCommunicator() /= this%parentContext%getMpiCommunicator()) then
+         call this%context%clean()
+      end if
    end subroutine runBare
 
    function getMpiCommunicator(this) result(mpiCommunicator)

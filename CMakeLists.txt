@@ -25,7 +25,7 @@
 cmake_minimum_required(VERSION 3.24)
 
 project (PFUNIT
-  VERSION 4.24.2
+  VERSION 4.25.0
   LANGUAGES Fortran C)
 
 cmake_policy(SET CMP0077 NEW)
