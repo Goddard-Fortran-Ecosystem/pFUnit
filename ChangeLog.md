@@ -5,6 +5,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.24.2] - 2026-12-31
+
+### Changed
+
+- Update `extern/fArgParse` to `v1.14.2` (`gFTL-shared` `v1.14.2`, `gFTL` `v1.19.2`, workaround for `ifx 2026.0+` inliner ICE in v2 Set/Map/OrderedMap).
+
 ## [4.24.1] - 2026-12-23
 
 ### Changed
