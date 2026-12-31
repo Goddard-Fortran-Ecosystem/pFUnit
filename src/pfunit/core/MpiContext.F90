@@ -1,4 +1,3 @@
-#include "unused_dummy.fh"
 !-------------------------------------------------------------------------------
 ! NASA/GSFC Advanced Software Technology Group
 !-------------------------------------------------------------------------------
@@ -51,8 +50,7 @@ module PF_MpiContext
       procedure :: gatherLogical
       procedure :: allReduce
       procedure :: labelProcess
-
-!!$      final :: clean
+      procedure :: clean
    end type MpiContext
 
    interface MpiContext
@@ -147,6 +145,8 @@ contains
 
       call MPI_Group_range_incl (originalGroup, 1, ranges, newGroup, ier)
       call MPI_Comm_create(this%mpiCommunicator, newGroup, newCommunicator, ier)
+      if (newGroup /= MPI_GROUP_NULL) call MPI_Group_free(newGroup, ier)
+      if (originalGroup /= MPI_GROUP_NULL) call MPI_Group_free(originalGroup, ier)
 
       if (this%processRank() < npes) then
          subContext%mpiCommunicator = newCommunicator
@@ -350,12 +350,16 @@ contains
 
 
    subroutine clean(this)
-      type (MpiContext), intent(inout) :: this
-      _UNUSED_DUMMY(this)
-      
-!!$      call debug(__LINE__,__FILE__)
-!!$      call MPI_Comm_free(this%mpiCommunicator, ier)
-!!$      call debug(__LINE__,__FILE__)
+      class (MpiContext), intent(inout) :: this
+      integer :: ier
+
+      if (this%mpiCommunicator /= MPI_COMM_NULL .and. &
+           & this%mpiCommunicator /= MPI_COMM_WORLD .and. &
+           & this%mpiCommunicator /= MPI_COMM_SELF) then
+         call MPI_Comm_free(this%mpiCommunicator, ier)
+         this%mpiCommunicator = MPI_COMM_NULL
+      end if
+      this%root = -1
    end subroutine clean
 
 end module PF_MpiContext

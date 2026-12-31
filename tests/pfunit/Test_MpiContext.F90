@@ -49,6 +49,8 @@ contains
       call suite%addTest(MpiTestMethod('testAllReduce_some', userMethod=testAllReduce_some,  numProcesses = 2))
       call suite%addTest(MpiTestMethod('testAllReduce_some', userMethod=testAllReduce_some,  numProcesses = 3))
 
+      call suite%addTest(MpiTestMethod('testMakeSubcontextClean', userMethod=testMakeSubcontextClean, numProcesses = 4))
+
    end function suite
 
    subroutine testNumProcesses1(context)
@@ -86,6 +88,22 @@ contains
 
       call assertTrue(qOut)
    end subroutine testAllReduce_some
+
+   subroutine testMakeSubcontextClean(context)
+      use PF_MpiContext, only: MpiContext
+      class (MpiTestMethod), intent(inout) :: context
+      type (MpiContext) :: sub
+      integer :: npes
+
+      do npes = 1, 2
+         sub = context%context%makeSubcontext(npes)
+         call sub%clean()
+         call assertFalse(sub%isActive())
+         ! Calling clean a second time must be a safe no-op.
+         call sub%clean()
+         call assertFalse(sub%isActive())
+      end do
+   end subroutine testMakeSubcontextClean
 
 end module Test_MpiContext
 

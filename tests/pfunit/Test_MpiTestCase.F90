@@ -1,3 +1,4 @@
+#include "unused_dummy.fh"
 #include "pf_mpi_defines.fh"
 
 !#include "reflection.h"
@@ -68,6 +69,10 @@ contains
            &                                  testFailOn2, numProcesses=3))
       call suite%addTest(newTestMpiTestCase('testTooFewProcs', &
            &                                  testTooFewProcs, numProcesses=4))
+      call suite%addTest(newTestMpiTestCase('testNoCommLeak1PE', &
+           &                                  testNoCommLeak1PE, numProcesses=4))
+      call suite%addTest(newTestMpiTestCase('testNoCommLeak2PEs', &
+           &                                  testNoCommLeak2PEs, numProcesses=4))
 
 !      call suite%addTest(newTestMpiTestCase(REFLECT(testWasRun), numProcesses=1))
 !      call suite%addTest(newTestMpiTestCase(REFLECT(testRunOn2Processors), numProcesses=2))
@@ -249,6 +254,52 @@ contains
       end if
 
    end subroutine testTooFewProcs
+
+   subroutine noopTest(this)
+      class (TestMpiTestCase), intent(inout) :: this
+      _UNUSED_DUMMY(this)
+   end subroutine noopTest
+
+   subroutine checkNoCommLeak(this, npes)
+      use PF_Assert, only: assertEqual
+      use PF_TestResult
+      class (TestMpiTestCase), intent(inout) :: this
+      integer, intent(in) :: npes
+
+      integer, parameter :: N_ITER = 2500 ! exceeds MPICH's default 2048 comm limit
+      type (TestMpiTestCase) :: nestedTest
+      type (TestResult) :: reslt
+      type (PF_MPI_COMM_TYPE) :: dupComm
+      integer :: i, ier
+
+      reslt = TestResult()
+      do i = 1, N_ITER
+         nestedTest = newTestMpiTestCase('noopTest', noopTest, numProcesses = npes)
+         call nestedTest%run(reslt, this%context)
+      end do
+
+      if (this%context%isRootProcess()) then
+         call assertEqual(0, reslt%failureCount())
+      end if
+
+      call MPI_Comm_dup(this%getMpiCommunicator(), dupComm, ier)
+      call assertEqual(MPI_SUCCESS, ier)
+      if (ier == MPI_SUCCESS) then
+         call MPI_Comm_free(dupComm, ier)
+         call assertEqual(MPI_SUCCESS, ier)
+      end if
+
+   end subroutine checkNoCommLeak
+
+   subroutine testNoCommLeak1PE(this)
+      class (TestMpiTestCase), intent(inout) :: this
+      call checkNoCommLeak(this, 1)
+   end subroutine testNoCommLeak1PE
+
+   subroutine testNoCommLeak2PEs(this)
+      class (TestMpiTestCase), intent(inout) :: this
+      call checkNoCommLeak(this, 2)
+   end subroutine testNoCommLeak2PEs
 
    recursive subroutine runMethod(this)
       class(TestMpiTestCase), intent(inOut) :: this
