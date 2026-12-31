@@ -5,6 +5,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.25.0] - 2026-12-31
+
 ### Added
 
 - Expose `MpiContext%clean()` to free MPI communicator handles safely (guarding against `MPI_COMM_NULL`, `MPI_COMM_WORLD`, and `MPI_COMM_SELF`).
